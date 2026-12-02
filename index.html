@@ -62,7 +62,7 @@ summary{color:#bfe3ff;cursor:pointer;font-weight:600;font-size:.85rem}
 <div class="aurora"></div><div class="aurora b"></div>
 <div class="butterfly b1">🦋</div><div class="butterfly b2">🦋</div><div class="butterfly b3">🦋</div><div class="butterfly b4">🦋</div>
 <header><div class="brand">A little birthday keepsake</div><button class="music" id="musicBtn" type="button" onclick="toggleMusic()">♫ Play song</button></header>
-<audio id="song" src="assets/birthday-song.mp3" preload="auto" loop></audio>
+<audio id="song" src="assets/birthday-song.mp3" preload="auto" autoplay loop></audio>
 <main>
 <section class="page active center" id="page0">
   <div class="motif">🦋</div><div class="kicker">A little something for your special day</div>
@@ -126,6 +126,7 @@ const song=document.getElementById('song'),musicBtn=document.getElementById('mus
 function go(n){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page'+n).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
 async function startBook(){try{await song.play();musicBtn.textContent='♫ Pause song';}catch(e){musicBtn.textContent='♫ Tap to play';}go(1);}
 async function toggleMusic(){if(song.paused){try{await song.play();musicBtn.textContent='♫ Pause song';}catch(e){musicBtn.textContent='♫ Play song';}}else{song.pause();musicBtn.textContent='♫ Play song';}}
+window.addEventListener('load',async()=>{try{await song.play();musicBtn.textContent='♫ Pause song';}catch(e){musicBtn.textContent='♫ Tap to play';}});
 document.querySelector('.note-img').addEventListener('click',()=>{const w=window.open();if(w){w.document.write('<title>Minnie’s birthday note</title><meta name="viewport" content="width=device-width, initial-scale=1"><img src="assets/minnie-handwritten-wish.jpg" style="display:block;max-width:100%;height:auto;margin:auto">');}});
 </script>
 </body>
